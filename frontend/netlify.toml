@@ -1,0 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Paths are relative to the project's base directory (frontend/).
+[build]
+  command = "npm run build"
+  publish = "dist/frontend/browser"
+
+# Angular handles routing in the browser, so direct visits to /courses, /about
+# or /contact need to be served index.html. Existing files still take priority.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
