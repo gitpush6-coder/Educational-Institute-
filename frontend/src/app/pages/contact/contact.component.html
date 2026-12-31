@@ -1,0 +1,217 @@
+<div class="page-enter">
+  <!-- Contact Header -->
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">
+        <svg lucideIcon="map-pin" [size]="14"></svg>
+        <span>Contact Yash Computers</span>
+      </span>
+      <h1 class="page-hero__title">
+        Get in Touch with <span class="text-purple">Yash Computers</span>
+      </h1>
+      <p class="page-hero__desc">
+        Have questions about courses, DCA / ADCA / MDCA combos, or admission timings? Reach us
+        directly by phone, WhatsApp, or visit our institute in Dattawadi, Pune.
+      </p>
+    </div>
+  </section>
+
+  <!-- Contact Details + Admission Enquiry Form -->
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-info" appReveal>
+        <h2 class="contact-info__heading">Visit or Message Us</h2>
+        <p class="contact-info__lead">
+          We welcome students and parents to visit our institute or connect directly using any of
+          the channels below.
+        </p>
+
+        <div class="contact-cards">
+          <div class="contact-item card">
+            <span class="contact-item__icon"><svg lucideIcon="map-pin" [size]="20"></svg></span>
+            <div>
+              <h3>Institute Address</h3>
+              <p class="contact-item__mr">{{ institute.addressMr }}</p>
+              <p class="contact-item__en">{{ institute.addressEn }}</p>
+              <a
+                class="contact-item__link"
+                [href]="institute.googleMapsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Open in Google Maps</span>
+                <svg lucideIcon="external-link" [size]="14"></svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-item card">
+            <span class="contact-item__icon"><svg lucideIcon="phone" [size]="20"></svg></span>
+            <div>
+              <h3>Phone &amp; WhatsApp</h3>
+              <div class="contact-item__phones">
+                <a [href]="'tel:' + institute.primaryPhone">{{ institute.primaryPhone }}</a>
+                <a [href]="'tel:' + institute.secondaryPhone">{{ institute.secondaryPhone }}</a>
+              </div>
+              <a
+                class="btn btn--primary btn--sm contact-item__wa"
+                [href]="generalWhatsappUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg lucideIcon="message-circle" [size]="16"></svg>
+                <span>Chat on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-item card">
+            <span class="contact-item__icon"><svg lucideIcon="share-2" [size]="20"></svg></span>
+            <div>
+              <h3>Official Social Channels</h3>
+              <div class="contact-item__socials">
+                <a
+                  [href]="institute.instagramUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <span>Instagram</span>
+                  <svg lucideIcon="external-link" [size]="14"></svg>
+                </a>
+                <a
+                  [href]="institute.facebookUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-pill"
+                >
+                  <span>Facebook</span>
+                  <svg lucideIcon="external-link" [size]="14"></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admission Enquiry Form -->
+      <div class="enquiry-card card" appReveal [revealDelay]="80">
+        <h2>Admission Enquiry Form</h2>
+        <p class="enquiry-card__sub">
+          Fill in your details below to prepare a structured admission enquiry for WhatsApp. You
+          review and confirm the message before sending.
+        </p>
+
+        <form [formGroup]="enquiryForm" (ngSubmit)="onSubmit()" novalidate class="enquiry-form">
+          <div class="form-field">
+            <label for="student-name">Student Name *</label>
+            <input
+              id="student-name"
+              type="text"
+              formControlName="studentName"
+              placeholder="Enter your full name"
+              [class.is-invalid]="hasError('studentName')"
+            />
+            @if (hasError('studentName')) {
+              <span class="form-error">Please enter your name (at least 2 characters).</span>
+            }
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="student-phone">Mobile Number *</label>
+              <input
+                id="student-phone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                formControlName="phone"
+                placeholder="10-digit mobile number"
+                [class.is-invalid]="hasError('phone')"
+              />
+              @if (hasError('phone')) {
+                <span class="form-error">Please enter a valid 10-digit phone number.</span>
+              }
+            </div>
+
+            <div class="form-field">
+              <label for="student-email">Email (Optional)</label>
+              <input
+                id="student-email"
+                type="email"
+                formControlName="email"
+                placeholder="you@example.com"
+                [class.is-invalid]="hasError('email')"
+              />
+              @if (hasError('email')) {
+                <span class="form-error">Please enter a valid email address.</span>
+              }
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="course-interest">Course or Combo Interest *</label>
+            <select id="course-interest" formControlName="interest">
+              <option value="DCA Combo (Any 2 Courses + Free Typing)">
+                DCA Combo (Any 2 Courses + Free Typing)
+              </option>
+              <option value="ADCA Combo (Any 3 Courses + Free Typing)">
+                ADCA Combo (Any 3 Courses + Free Typing)
+              </option>
+              <option value="MDCA Combo (Any 4 Courses + Free Typing)">
+                MDCA Combo (Any 4 Courses + Free Typing)
+              </option>
+              <option value="General Admission Enquiry">General Admission Enquiry</option>
+              @for (course of courses(); track course.id) {
+                <option [value]="course.name">{{ course.name }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label for="student-message">Message / Question (Optional)</label>
+            <textarea
+              id="student-message"
+              rows="3"
+              formControlName="message"
+              placeholder="Preferred batch timing or any question..."
+            ></textarea>
+          </div>
+
+          <div class="enquiry-form__actions">
+            <button type="submit" class="btn btn--primary">
+              <svg lucideIcon="send" [size]="17"></svg>
+              <span>Prepare WhatsApp Enquiry</span>
+            </button>
+            <button type="button" class="btn btn--secondary btn--sm" (click)="resetForm()">
+              <svg lucideIcon="rotate-ccw" [size]="15"></svg>
+              <span>Reset</span>
+            </button>
+          </div>
+        </form>
+
+        @if (preparedWhatsappUrl(); as waUrl) {
+          <div class="enquiry-ready" role="status" aria-live="polite">
+            <div class="enquiry-ready__head">
+              <svg lucideIcon="circle-check" [size]="20"></svg>
+              <strong>Enquiry Ready to Send</strong>
+            </div>
+            <p>
+              Click below to open WhatsApp with your details prefilled. You can review the message
+              and tap Send in WhatsApp.
+            </p>
+            <a
+              class="btn btn--primary"
+              [href]="waUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg lucideIcon="message-circle" [size]="18"></svg>
+              <span>Confirm &amp; Open WhatsApp</span>
+            </a>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</div>

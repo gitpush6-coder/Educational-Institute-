@@ -1,0 +1,37 @@
+# Node & Angular
+node_modules/
+dist/
+.angular/
+out-tsc/
+coverage/
+
+# Environment variables (keep example template)
+.env
+.env.*
+!.env.example
+
+# Temporary files, logs & OS
+tmp/
+*.tmp
+*.temp
+*.swp
+*.bak
+*.log
+npm-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+
+# Credentials & Secrets
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*serviceAccount*.json
+.secrets/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/

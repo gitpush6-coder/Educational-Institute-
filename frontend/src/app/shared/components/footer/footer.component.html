@@ -1,0 +1,106 @@
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand-col">
+      <a class="footer__brand" routerLink="/">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="11" fill="#7C3AED" />
+          <path d="M11 12L17.5 21.5V29H21V21.5L27.5 12H23.4L19.25 18.4L15.1 12H11Z" fill="#FFFFFF" />
+          <circle cx="29" cy="27" r="4" fill="#111111" />
+        </svg>
+        <div>
+          <p class="footer__name">{{ institute.name }}</p>
+          <p class="footer__tagline">{{ institute.tagline }}</p>
+        </div>
+      </a>
+      <p class="footer__about">
+        Practical, student-friendly computer education in Dattawadi, Pune—helping learners build
+        workplace-ready skills with guided practice and flexible course combos.
+      </p>
+      <div class="footer__offer-pill">
+        <svg lucideIcon="gift" [size]="15"></svg>
+        <span>Free English &amp; Marathi Typing with Every Combo</span>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="footer__heading">Explore</h3>
+      <ul class="footer__list">
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/courses">Courses</a></li>
+        <li><a routerLink="/about">About Us</a></li>
+        <li><a routerLink="/contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="footer__heading">Visit &amp; Call</h3>
+      <ul class="footer__contact-list">
+        <li>
+          <svg lucideIcon="map-pin" [size]="16" class="footer__icon"></svg>
+          <div>
+            <p>{{ institute.addressMr }}</p>
+            <p class="footer__sub">{{ institute.addressEn }}</p>
+          </div>
+        </li>
+        <li>
+          <svg lucideIcon="phone" [size]="16" class="footer__icon"></svg>
+          <div class="footer__phones">
+            <a [href]="'tel:' + institute.primaryPhone">{{ institute.primaryPhone }}</a>
+            <a [href]="'tel:' + institute.secondaryPhone">{{ institute.secondaryPhone }}</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h3 class="footer__heading">Connect</h3>
+      <div class="footer__connect">
+        <a
+          class="btn btn--primary btn--sm"
+          [href]="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg lucideIcon="message-circle" [size]="16"></svg>
+          <span>WhatsApp Enquiry</span>
+        </a>
+        <div class="footer__socials">
+          <a
+            [href]="institute.instagramUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__social-link"
+          >
+            <span>Instagram</span>
+            <svg lucideIcon="external-link" [size]="14"></svg>
+          </a>
+          <a
+            [href]="institute.facebookUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__social-link"
+          >
+            <span>Facebook</span>
+            <svg lucideIcon="external-link" [size]="14"></svg>
+          </a>
+          <a
+            [href]="institute.googleMapsUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer__social-link"
+          >
+            <span>Google Maps</span>
+            <svg lucideIcon="external-link" [size]="14"></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <p>&copy; {{ currentYear }} {{ institute.name }}, Dattawadi, Pune. All rights reserved.</p>
+      <p class="footer__bottom-accent">Build Your Skills. Shape Your Future.</p>
+    </div>
+  </div>
+</footer>

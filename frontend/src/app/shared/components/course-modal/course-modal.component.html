@@ -1,0 +1,70 @@
+@if (course(); as activeCourse) {
+  <div
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-labelledby]="'modal-title-' + activeCourse.id"
+    (click)="close()"
+  >
+    <div class="modal-panel" (click)="$event.stopPropagation()">
+      <button
+        type="button"
+        class="modal-panel__close"
+        (click)="close()"
+        aria-label="Close course details"
+      >
+        <svg lucideIcon="x" [size]="20"></svg>
+      </button>
+
+      <div class="modal-panel__header">
+        <span class="modal-panel__icon" aria-hidden="true">
+          <svg [lucideIcon]="activeCourse.icon" [size]="26" [strokeWidth]="2"></svg>
+        </span>
+        <div>
+          <span class="modal-panel__category">{{ activeCourse.category }}</span>
+          <h2 [id]="'modal-title-' + activeCourse.id" class="modal-panel__title">
+            {{ activeCourse.name }}
+          </h2>
+        </div>
+      </div>
+
+      <p class="modal-panel__desc">{{ activeCourse.description }}</p>
+
+      <div class="modal-panel__section">
+        <h3 class="modal-panel__subheading">What You Will Learn</h3>
+        <ul class="modal-panel__skills">
+          @for (skill of activeCourse.skills; track skill) {
+            <li>
+              <svg lucideIcon="circle-check" [size]="17" class="modal-panel__check"></svg>
+              <span>{{ skill }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="modal-panel__meta">
+        <svg lucideIcon="users" [size]="17"></svg>
+        <div>
+          <span class="modal-panel__meta-label">Ideal For:</span>
+          <span> {{ activeCourse.idealFor }}</span>
+        </div>
+      </div>
+
+      <div class="modal-panel__actions">
+        <a
+          class="btn btn--primary"
+          [href]="enquiryUrl()"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg lucideIcon="message-circle" [size]="18"></svg>
+          <span>Enquire Now</span>
+        </a>
+
+        <button type="button" class="btn btn--secondary" (click)="close()">
+          <span>Close</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,243 @@
+.courses-hero {
+  padding-block: clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(180deg, var(--yc-light-bg) 0%, var(--yc-white) 100%);
+  border-bottom: 1px solid var(--yc-border);
+}
+
+.courses-hero__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.courses-hero__header {
+  width: 100%;
+  max-width: 1080px;
+  text-align: center;
+  margin-inline: auto;
+  animation: ycFadeSlideUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courses-hero__title {
+  margin-top: 0.5rem;
+  font-size: clamp(1.9rem, 3.3vw, 2.75rem);
+  font-weight: 800;
+}
+
+.courses-hero__desc {
+  margin: 0.45rem auto 0;
+  max-width: 82ch;
+  color: var(--yc-secondary-text);
+  font-size: 0.98rem;
+}
+
+/* Search & Filter Toolbar */
+.courses-catalog-section {
+  padding-block: clamp(1rem, 2vw, 1.5rem) clamp(2rem, 4vw, 3rem);
+}
+
+.catalog-toolbar {
+  width: 100%;
+  padding: 0.85rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-radius: var(--yc-radius-md);
+  border-color: var(--yc-purple-border);
+  box-shadow: var(--yc-shadow-sm);
+}
+
+@media (min-width: 960px) {
+  .catalog-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 0.85rem 1.1rem;
+  }
+}
+
+.search-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  flex: 1 1 320px;
+  animation: ycFadeSlideUp 380ms ease both;
+}
+
+.search-field__icon {
+  position: absolute;
+  left: 1rem;
+  color: var(--yc-secondary-text);
+  pointer-events: none;
+}
+
+.search-field__input {
+  width: 100%;
+  padding: 0.76rem 2.6rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--yc-border);
+  background: var(--yc-light-bg);
+  color: var(--yc-black);
+  transition: border-color var(--yc-transition), box-shadow var(--yc-transition);
+}
+
+.search-field__input:focus {
+  background: var(--yc-surface);
+  border-color: var(--yc-purple);
+  box-shadow: 0 0 0 4px var(--yc-purple-soft);
+}
+
+.search-field__clear {
+  position: absolute;
+  right: 0.7rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 0;
+  background: var(--yc-surface);
+  color: var(--yc-black);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+  scrollbar-width: none;
+  max-width: 100%;
+  animation: ycFadeSlideUp 440ms ease 60ms both;
+}
+
+.category-pills::-webkit-scrollbar {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .category-pills {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 960px) {
+  .category-pills {
+    justify-content: flex-end;
+  }
+}
+
+.category-pill {
+  flex: 0 0 auto;
+  padding: 0.52rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--yc-border);
+  background: var(--yc-surface);
+  color: var(--yc-black);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--yc-transition);
+}
+
+.category-pill:hover {
+  border-color: var(--yc-purple);
+  color: var(--yc-purple);
+}
+
+.category-pill.is-active {
+  background: var(--yc-purple);
+  border-color: var(--yc-purple);
+  color: var(--yc-pure-white);
+  box-shadow: 0 6px 16px rgba(124, 58, 237, 0.24);
+}
+
+.catalog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.catalog-status {
+  font-size: 0.9rem;
+  color: var(--yc-secondary-text);
+}
+
+.catalog-reset-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--yc-purple-border);
+  background: var(--yc-purple-soft);
+  color: var(--yc-purple-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+@media (min-width: 600px) {
+  .courses-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .courses-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.courses-grid__item {
+  animation: ycFadeSlideUp 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.courses-grid__item:nth-child(4n + 2) {
+  animation-delay: 45ms;
+}
+
+.courses-grid__item:nth-child(4n + 3) {
+  animation-delay: 90ms;
+}
+
+.courses-grid__item:nth-child(4n + 4) {
+  animation-delay: 135ms;
+}
+
+.empty-catalog {
+  padding: 3rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--yc-secondary-text);
+}
+
+.empty-catalog h3 {
+  color: var(--yc-black);
+}
+
+.courses-expand-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.25rem;
+}

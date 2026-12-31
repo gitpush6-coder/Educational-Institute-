@@ -1,0 +1,98 @@
+<div class="page-enter">
+  <!-- Centered Courses Hero -->
+  <section class="courses-hero">
+    <div class="container courses-hero__container">
+      <div class="courses-hero__header">
+        <span class="eyebrow">
+          <svg lucideIcon="book-open" [size]="14"></svg>
+          <span>CHOOSE YOUR NEXT SKILL</span>
+        </span>
+        <h1 class="courses-hero__title">
+          What Would You Like to <span class="text-purple">Learn?</span>
+        </h1>
+        <p class="courses-hero__desc">
+          Explore learning options in office applications, accounting, creative design, programming
+          and professional skills. Find a course that matches your interests using the search and
+          category filters below.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Bar, Category Filters & Course Cards -->
+  <section class="section courses-catalog-section">
+    <div class="container">
+      <div class="catalog-toolbar card" role="region" aria-label="Course search and category filters">
+        <div class="search-field">
+          <svg lucideIcon="search" [size]="18" class="search-field__icon"></svg>
+          <label for="course-search" class="sr-only">Search courses by name</label>
+          <input id="course-search" type="search" class="search-field__input" placeholder="Search courses by name..."
+            [value]="courseService.searchQuery()" (input)="onSearchInput($event)" />
+          @if (courseService.searchQuery()) {
+          <button type="button" class="search-field__clear" (click)="courseService.setSearchQuery('')"
+            aria-label="Clear search">
+            <svg lucideIcon="x" [size]="15"></svg>
+          </button>
+          }
+        </div>
+
+        <div class="category-pills" role="group" aria-label="Filter courses by category">
+          <button type="button" class="category-pill" [class.is-active]="courseService.selectedCategory() === 'All'"
+            (click)="selectCategory('All')">
+            All Courses ({{ allCourses().length }})
+          </button>
+          @for (cat of categories; track cat) {
+          <button type="button" class="category-pill" [class.is-active]="courseService.selectedCategory() === cat"
+            (click)="selectCategory(cat)">
+            {{ cat }}
+          </button>
+          }
+        </div>
+      </div>
+
+      <div class="catalog-meta">
+        <p class="catalog-status" aria-live="polite">
+          Showing <strong>{{ visibleCourses().length }}</strong> of
+          <strong>{{ filteredCourses().length }}</strong> courses
+        </p>
+        @if (hasActiveFilter()) {
+        <button type="button" class="catalog-reset-link" (click)="courseService.resetCatalogFilters()">
+          <svg lucideIcon="rotate-ccw" [size]="14"></svg>
+          <span>Clear filters</span>
+        </button>
+        }
+      </div>
+
+      @if (visibleCourses().length > 0) {
+      <div class="courses-grid">
+        @for (course of visibleCourses(); track course.id) {
+        <app-course-card class="courses-grid__item" [course]="course" (viewDetails)="openCourseDetails($event)" />
+        }
+      </div>
+
+      @if (!hasActiveFilter()) {
+      <div class="courses-expand-wrap">
+        <button type="button" class="btn btn--primary courses-expand-btn" (click)="toggleShowAllCourses()">
+          @if (showAllCourses()) {
+          <span>Show Top 7 Courses</span>
+          } @else {
+          <span>Explore More Courses ({{ hiddenCoursesCount() }} more)</span>
+          <svg lucideIcon="arrow-right" [size]="18"></svg>
+          }
+        </button>
+      </div>
+      }
+      } @else {
+      <div class="empty-catalog card">
+        <svg lucideIcon="search" [size]="28"></svg>
+        <h3>No matching courses found</h3>
+        <p>Try another keyword or reset the category filter to view our courses.</p>
+        <button type="button" class="btn btn--secondary btn--sm" (click)="courseService.resetCatalogFilters()">
+          <svg lucideIcon="rotate-ccw" [size]="15"></svg>
+          <span>Reset Filters</span>
+        </button>
+      </div>
+      }
+    </div>
+  </section>
+</div>

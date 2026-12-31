@@ -1,0 +1,16 @@
+{
+  "name": "yash-computers-backend",
+  "version": "1.0.0",
+  "description": "Backend API architecture for Yash Computers educational institute website (prepared for future REST API integration)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": ["yash-computers", "express", "nodejs", "api"],
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}

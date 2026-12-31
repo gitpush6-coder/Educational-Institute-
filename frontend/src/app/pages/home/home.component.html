@@ -1,0 +1,346 @@
+<div class="page-enter">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="container hero__container hero__grid">
+      <div class="hero__content">
+        <span class="eyebrow hero-enter-badge">
+          <svg lucideIcon="sparkles" [size]="14"></svg>
+          <span>Dattawadi, Pune • Computer Training Institute</span>
+        </span>
+
+        <h1 class="hero__title">
+          <span class="hero__line hero__line--dark">
+            <span class="hero-word" style="--word-i: 0">Build</span>{{ ' ' }}<span class="hero-word" style="--word-i: 1">Your</span>{{ ' ' }}<span class="hero-word" style="--word-i: 2">Skills.</span>
+          </span>{{ ' ' }}
+          <span class="hero__line hero__title-accent">
+            <span class="hero-word" style="--word-i: 3">Shape</span>{{ ' ' }}<span class="hero-word" style="--word-i: 4">Your</span>{{ ' ' }}<span class="hero-word" style="--word-i: 5">Future.</span>
+          </span>
+        </h1>
+
+        <p class="hero__tagline hero-enter-up" style="--enter-delay: 240ms">
+          {{ institute.tagline }}
+        </p>
+
+        <p class="hero__desc hero-enter-up" style="--enter-delay: 320ms">
+          Learn practical computer skills across 16 specialized courses—from MS-Office and Tally
+          Prime with GST to Graphic Design, AutoCAD, Coding, AI-ML Basics, and BFSI—with flexible
+          DCA, ADCA, and MDCA combos.
+        </p>
+
+        <div class="hero__ctas hero-enter-up" style="--enter-delay: 400ms">
+          <a routerLink="/courses" class="btn btn--primary">
+            <span>Explore Courses</span>
+            <svg lucideIcon="arrow-right" [size]="18"></svg>
+          </a>
+          <a routerLink="/contact" class="btn btn--secondary">
+            <span>Contact Us</span>
+          </a>
+        </div>
+
+        <div class="hero__highlights hero-enter-up" style="--enter-delay: 480ms">
+          <div class="hero__highlight-item">
+            <svg lucideIcon="book-open" [size]="17"></svg>
+            <span>16 Practical Courses</span>
+          </div>
+          <div class="hero__highlight-item">
+            <svg lucideIcon="layers" [size]="17"></svg>
+            <span>Custom DCA · ADCA · MDCA</span>
+          </div>
+          <div class="hero__highlight-item">
+            <svg lucideIcon="gift" [size]="17"></svg>
+            <span>Free English &amp; Marathi Typing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero-scene">
+          <!-- Soft Purple Glow, 3 Orbit Rings & Glowing Particles -->
+          <div class="hero-scene__glow"></div>
+          <div class="hero-scene__orbit hero-scene__orbit--outer">
+            <span class="hero-scene__orb hero-scene__orb--1"></span>
+            <span class="hero-scene__orb hero-scene__orb--2"></span>
+          </div>
+          <div class="hero-scene__orbit hero-scene__orbit--mid">
+            <span class="hero-scene__orb hero-scene__orb--3"></span>
+          </div>
+          <div class="hero-scene__orbit hero-scene__orbit--inner">
+            <span class="hero-scene__orb hero-scene__orb--4"></span>
+          </div>
+          <div class="hero-particles">
+            <span class="hero-particle p1"></span>
+            <span class="hero-particle p2"></span>
+            <span class="hero-particle p3"></span>
+            <span class="hero-particle p4"></span>
+            <span class="hero-particle p5"></span>
+            <span class="hero-particle p6"></span>
+            <span class="hero-particle p7"></span>
+            <span class="hero-particle p8"></span>
+          </div>
+
+          <!-- Floating Course Cards -->
+          @for (skill of heroSkillCards; track skill.label) {
+            <div [class]="'hero-skill-pill hero-skill-pill--' + skill.slot">
+              <span class="hero-skill-pill__icon">
+                <svg [lucideIcon]="skill.icon" [size]="14"></svg>
+              </span>
+              <span>{{ skill.label }}</span>
+            </div>
+          }
+
+          <!-- Floating Technology Icons -->
+          @for (tech of heroTechIcons; track tech.label) {
+            <div
+              [class]="'hero-tech-badge hero-tech-badge--' + tech.slot"
+              [title]="tech.label"
+            >
+              @if (tech.label === 'Coding </>') {
+                <span class="hero-tech-badge__code">&lt;/&gt;</span>
+              } @else {
+                <svg [lucideIcon]="tech.icon" [size]="17" [strokeWidth]="2.1"></svg>
+              }
+            </div>
+          }
+
+          <!-- Central Laptop / Computer Illustration -->
+          <div class="hero-laptop">
+            <div class="hero-laptop__lid">
+              <div class="hero-laptop__cam"></div>
+              <div class="hero-laptop__screen">
+                <div class="hero-screen-bar">
+                  <span class="hero-screen-dots"><i></i><i></i><i></i></span>
+                  <span class="hero-screen-title">Yash Computers</span>
+                </div>
+
+                <div class="hero-screen-body">
+                  <div class="hero-screen-preview">
+                    <span class="hero-screen-chip">Practical Computer Lab</span>
+                    <div class="hero-screen-lines">
+                      <span class="line-lg"></span>
+                      <span class="line-md"></span>
+                    </div>
+                    <div class="hero-screen-code">
+                      <span>&lt;skills&gt;</span>
+                      <strong>Career Ready</strong>
+                      <span>&lt;/future&gt;</span>
+                    </div>
+                  </div>
+
+                  <!-- Small DCA, ADCA, MDCA Package Cards -->
+                  <div class="hero-combo-mini-grid">
+                    @for (plan of comboPlans; track plan.code) {
+                      <div class="hero-combo-mini">
+                        <strong>{{ plan.code }}</strong>
+                        <span>{{ plan.requiredCourses }} Courses</span>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-laptop__base">
+              <span class="hero-laptop__notch"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institute Introduction -->
+  <section class="section section--light">
+    <div class="container intro-grid" appReveal>
+      <div class="intro-grid__left">
+        <span class="eyebrow">
+          <svg lucideIcon="graduation-cap" [size]="14"></svg>
+          <span>About Yash Computers</span>
+        </span>
+        <h2 class="section-title">Practical Computer Education in the Heart of Dattawadi</h2>
+      </div>
+      <div class="intro-grid__right">
+        <p class="intro-text">
+          <strong>Yash Computers</strong> is dedicated to helping school and college students,
+          job aspirants, and working learners build confident, real-world computer skills. Located at
+          Mhasoba Chowk, Near Mhasoba Temple, Dattawadi, Pune, we focus on step-by-step practical
+          training that connects classroom learning directly to workplace expectations.
+        </p>
+        <div class="intro-actions">
+          <a routerLink="/about" class="intro-link">
+            <span>Read more about our approach</span>
+            <svg lucideIcon="chevron-right" [size]="17"></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Yash Computers -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="zap" [size]="14"></svg>
+          <span>Why Choose Us</span>
+        </span>
+        <h2 class="section-title">Designed for Real Skill Confidence</h2>
+        <p class="section-subtitle">
+          Every course and combo path is structured around clarity, guided computer practice, and
+          useful career capabilities.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        @for (item of whyChooseItems; track item.title; let i = $index) {
+          <article class="why-card card card--interactive" appReveal [revealDelay]="i * 60">
+            <span class="icon-box" aria-hidden="true">
+              <svg [lucideIcon]="item.icon" [size]="22"></svg>
+            </span>
+            <h3 class="why-card__title">{{ item.title }}</h3>
+            <p class="why-card__desc">{{ item.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Courses Preview (7 Featured Courses) -->
+  <section class="section section--light">
+    <div class="container">
+      <div class="section-header section-header--center" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="monitor" [size]="14"></svg>
+          <span>Featured Courses</span>
+        </span>
+        <h2 class="section-title">Popular Courses</h2>
+        <p class="section-subtitle">Explore some of our featured learning options.</p>
+      </div>
+
+      <div class="featured-courses-grid">
+        @for (course of popularCourses(); track course.id; let i = $index) {
+          <div class="featured-courses-item" appReveal [revealDelay]="i * 45">
+            <app-course-card [course]="course" (viewDetails)="openCourseDetails($event)" />
+          </div>
+        }
+      </div>
+
+      <div class="featured-courses-cta" appReveal>
+        <a routerLink="/courses" class="btn btn--primary">
+          <span>Explore All Courses</span>
+          <svg lucideIcon="arrow-right" [size]="18"></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Combo Packages & Free Typing Offer -->
+  <section class="section section--dark">
+    <div class="container">
+      <div class="section-header section-header--center" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="layers" [size]="14"></svg>
+          <span>Custom Combo Packages</span>
+        </span>
+        <h2 class="section-title">Pick Your Combo: DCA, ADCA &amp; MDCA</h2>
+        <p class="section-subtitle">
+          Choose the exact combination of courses that matches your learning goals—and get
+          English &amp; Marathi Typing free with every combo.
+        </p>
+      </div>
+
+      <div class="offer-strip" appReveal>
+        <div class="typing-banner__badge">
+          <svg lucideIcon="gift" [size]="20"></svg>
+          <span>Special Free Offer Included in Every Combo</span>
+        </div>
+        <div class="offer-strip__offers">
+          <span class="offer-chip">
+            <svg lucideIcon="circle-check" [size]="17"></svg>
+            <strong>English Typing – FREE</strong>
+          </span>
+          <span class="offer-chip">
+            <svg lucideIcon="circle-check" [size]="17"></svg>
+            <strong>Marathi Typing – FREE</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        @for (plan of comboPlans; track plan.code; let i = $index) {
+          <article
+            class="combo-card"
+            [class.combo-card--featured]="plan.code === 'ADCA'"
+            appReveal
+            [revealDelay]="i * 75"
+          >
+            <div class="combo-card__head">
+              <span class="combo-card__code">{{ plan.code }}</span>
+              <span class="combo-card__limit">Any {{ plan.requiredCourses }} Courses</span>
+            </div>
+            <h3 class="combo-card__title">{{ plan.subtitle }}</h3>
+            <p class="combo-card__desc">{{ plan.description }}</p>
+
+            <ul class="combo-card__perks">
+              <li>
+                <svg lucideIcon="check" [size]="16"></svg>
+                <span>Choose any {{ plan.requiredCourses }} of 16 courses</span>
+              </li>
+              @for (offer of plan.freeOffers; track offer) {
+                <li>
+                  <svg lucideIcon="gift" [size]="16"></svg>
+                  <span>{{ offer }}</span>
+                </li>
+              }
+            </ul>
+
+            <button
+              type="button"
+              class="btn btn--primary combo-card__btn"
+              (click)="enquireComboPackage(plan)"
+            >
+              <span>Enquire {{ plan.code }}</span>
+              <svg lucideIcon="message-circle" [size]="17"></svg>
+            </button>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Career-Focused Training & Student Benefits -->
+  <section class="section">
+    <div class="container career-grid">
+      <div class="career-grid__copy" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="target" [size]="14"></svg>
+          <span>Career-Focused Training</span>
+        </span>
+        <h2 class="section-title">Practical Benefits That Stay With You</h2>
+        <p class="section-subtitle">
+          Whether you are preparing for office roles, accounting desks, creative design work, or
+          modern technology careers, our training focuses on practical capability.
+        </p>
+        <div class="career-grid__cta">
+          <a routerLink="/courses" class="btn btn--dark">
+            <span>Explore Courses</span>
+            <svg lucideIcon="arrow-right" [size]="17"></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="career-benefits">
+        @for (benefit of studentBenefits; track benefit.title; let i = $index) {
+          <div class="benefit-row card" appReveal [revealDelay]="i * 75">
+            <span class="icon-box" aria-hidden="true">
+              <svg [lucideIcon]="benefit.icon" [size]="21"></svg>
+            </span>
+            <div>
+              <h3 class="benefit-row__title">{{ benefit.title }}</h3>
+              <p class="benefit-row__detail">{{ benefit.detail }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</div>

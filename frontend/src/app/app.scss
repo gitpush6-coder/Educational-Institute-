@@ -1,0 +1,25 @@
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.app-main {
+  flex: 1;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.75rem;
+  z-index: 200;
+  padding: 0.65rem 1.1rem;
+  border-radius: 999px;
+  background: var(--yc-purple);
+  color: var(--yc-white);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  left: 1rem;
+}

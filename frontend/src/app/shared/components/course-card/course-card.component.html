@@ -1,0 +1,29 @@
+<article class="course-card card card--interactive">
+  <div class="course-card__top">
+    <span class="course-card__icon" aria-hidden="true">
+      <svg [lucideIcon]="course.icon" [size]="22" [strokeWidth]="2"></svg>
+    </span>
+    <span class="course-card__category">{{ course.category }}</span>
+  </div>
+
+  <div class="course-card__body">
+    <h3 class="course-card__title">{{ course.name }}</h3>
+    <p class="course-card__desc">{{ course.shortDescription }}</p>
+  </div>
+
+  <div class="course-card__actions">
+    <button type="button" class="btn btn--secondary btn--sm" (click)="onViewDetails()">
+      <svg lucideIcon="info" [size]="15"></svg>
+      <span>View Details</span>
+    </button>
+    <a
+      class="btn btn--primary btn--sm"
+      [href]="whatsappUrl"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg lucideIcon="message-circle" [size]="15"></svg>
+      <span>Enquire</span>
+    </a>
+  </div>
+</article>

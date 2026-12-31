@@ -1,0 +1,211 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--yc-nav-bg);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--yc-border);
+  transition: box-shadow var(--yc-transition), border-color var(--yc-transition), background-color var(--yc-transition);
+}
+
+.navbar--scrolled {
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.06);
+  border-bottom-color: var(--yc-border);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.navbar__logo svg {
+  border-radius: 11px;
+  transition: transform var(--yc-transition);
+}
+
+.navbar__brand:hover .navbar__logo svg {
+  transform: scale(1.04);
+}
+
+.navbar__brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar__name {
+  font-family: var(--yc-font-display);
+  font-weight: 800;
+  font-size: 1.08rem;
+  color: var(--yc-black);
+  line-height: 1.15;
+}
+
+.navbar__links {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.navbar__link {
+  position: relative;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--yc-black);
+  transition: color var(--yc-transition), background-color var(--yc-transition);
+}
+
+.navbar__link:hover {
+  color: var(--yc-purple);
+  background: var(--yc-purple-soft);
+}
+
+.navbar__link.is-active {
+  color: var(--yc-purple-text);
+  background: var(--yc-purple-soft);
+}
+
+.navbar__logo svg {
+  border: 1px solid rgba(139, 92, 246, 0.25);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 3.35rem;
+  height: 1.85rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--yc-purple-border);
+  background: var(--yc-light-bg);
+  color: var(--yc-deep-purple);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--yc-transition), border-color var(--yc-transition);
+}
+
+.theme-switch:hover {
+  border-color: var(--yc-purple);
+}
+
+.theme-switch__icon {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--yc-secondary-text);
+  transition: color var(--yc-transition);
+}
+
+.theme-switch[aria-checked='false'] .theme-switch__icon--sun,
+.theme-switch[aria-checked='true'] .theme-switch__icon--moon {
+  color: var(--yc-white);
+}
+
+.theme-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yc-purple), var(--yc-deep-purple));
+  box-shadow: 0 3px 8px rgba(124, 58, 237, 0.35);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-switch__thumb.is-dark {
+  transform: translateX(1.5rem);
+}
+
+.navbar__cta {
+  display: none;
+}
+
+.navbar__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  height: 2.65rem;
+  border-radius: 12px;
+  border: 1px solid var(--yc-border);
+  background: var(--yc-white);
+  color: var(--yc-black);
+  cursor: pointer;
+  transition: border-color var(--yc-transition), color var(--yc-transition);
+}
+
+.navbar__toggle:hover {
+  border-color: var(--yc-purple);
+  color: var(--yc-purple);
+}
+
+.navbar__mobile {
+  border-top: 1px solid var(--yc-border);
+  background: var(--yc-white);
+  animation: ycFadeSlideUp 220ms ease both;
+}
+
+.navbar__mobile-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-block: 1rem 1.35rem;
+}
+
+.navbar__mobile-link {
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--yc-black);
+  transition: background-color var(--yc-transition), color var(--yc-transition);
+}
+
+.navbar__mobile-link.is-active,
+.navbar__mobile-link:hover {
+  background: var(--yc-purple-soft);
+  color: var(--yc-purple);
+}
+
+.navbar__mobile-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+@media (min-width: 768px) {
+  .navbar__links {
+    display: flex;
+  }
+
+  .navbar__cta {
+    display: inline-flex;
+  }
+
+  .navbar__toggle,
+  .navbar__mobile {
+    display: none;
+  }
+}

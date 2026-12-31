@@ -1,0 +1,277 @@
+<div class="page-enter">
+  <!-- 1. About Yash Computers Introduction -->
+  <section class="about-section about-section--soft about-hero">
+    <div class="about-container about-hero__grid">
+      <div class="about-hero__copy">
+        <span class="eyebrow about-fade-in">
+          <svg lucideIcon="graduation-cap" [size]="14"></svg>
+          <span>ABOUT OUR INSTITUTE</span>
+        </span>
+        <h1 class="about-hero__title about-fade-in">
+          Welcome to <span class="text-purple">YASH COMPUTERS</span>
+        </h1>
+        <p class="about-hero__subtitle about-slide-up">
+          Building Computer Skills for a Digital Future.
+        </p>
+        <p class="about-hero__text about-slide-up">
+          Yash Computers is a computer education institute based in Dattawadi, Pune, offering a
+          variety of courses across office applications, accounting, graphic design, programming,
+          technology and professional skills.
+        </p>
+        <p class="about-hero__text about-slide-up">
+          Our course options are designed for learners with different interests and learning goals,
+          helping them develop useful digital and computer skills.
+        </p>
+      </div>
+
+      <div class="about-hero__visual about-image-reveal" aria-hidden="true">
+        <div class="about-institute-card card">
+          <div class="about-institute-card__head">
+            <span class="about-institute-card__mark">YC</span>
+            <div>
+              <strong>Authorized Training Center</strong>
+              <span>Trusted Computer Education</span>
+            </div>
+          </div>
+          <div class="about-institute-card__tracks">
+            <div class="about-track-row">
+              <svg lucideIcon="shield" [size]="18"></svg>
+              <span>Government-Certified Institute (MKCL Authorized)</span>
+            </div>
+            <div class="about-track-row">
+              <svg lucideIcon="award" [size]="18"></svg>
+              <span>Direct Certification by MKCL</span>
+            </div>
+            <div class="about-track-row">
+              <svg lucideIcon="briefcase" [size]="18"></svg>
+              <span>Career Guidance &amp; Placement Support</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. What Can You Learn With Us? -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-head about-head--center" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="book-open" [size]="14"></svg>
+          <span>Course Domains</span>
+        </span>
+        <h2 class="section-title">What Can You Learn With Us?</h2>
+        <p class="section-subtitle">
+          Explore all 16 courses organized across five practical learning categories.
+        </p>
+      </div>
+
+      <div class="learn-grid">
+        @for (area of learningAreas; track area.title; let i = $index) {
+          <article class="learn-card card card--interactive" appReveal [revealDelay]="i * 60">
+            <div class="learn-card__head">
+              <span class="icon-box learn-card__icon" aria-hidden="true">
+                <svg [lucideIcon]="area.icon" [size]="21"></svg>
+              </span>
+              <h3>{{ area.title }}</h3>
+            </div>
+            <p class="learn-card__desc">{{ area.description }}</p>
+            <ul class="learn-card__list">
+              @for (courseName of area.courseNames; track courseName) {
+                <li>{{ courseName }}</li>
+              }
+            </ul>
+          </article>
+        }
+      </div>
+
+      <div class="learn-cta" appReveal>
+        <a routerLink="/courses" class="btn btn--primary">
+          <span>Explore All Courses</span>
+          <svg lucideIcon="arrow-right" [size]="18"></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Our Learning Approach -->
+  <section class="about-section about-section--soft">
+    <div class="about-container">
+      <div class="about-head about-head--center" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="laptop" [size]="14"></svg>
+          <span>Our Learning Approach</span>
+        </span>
+        <h2 class="section-title">Learn. Practice. Improve.</h2>
+        <p class="section-subtitle">
+          Structured, practical learning designed to help students build genuine software
+          confidence.
+        </p>
+      </div>
+
+      <div class="approach-grid">
+        @for (card of approachCards; track card.title; let i = $index) {
+          <article class="approach-card card card--interactive" appReveal [revealDelay]="i * 60">
+            <span class="icon-box" aria-hidden="true">
+              <svg [lucideIcon]="card.icon" [size]="21"></svg>
+            </span>
+            <h3>{{ card.title }}</h3>
+            <p>{{ card.description }}</p>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Why Choose Yash Computers? -->
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-head about-head--center" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="zap" [size]="14"></svg>
+          <span>Institute Strengths</span>
+        </span>
+        <h2 class="section-title">Why Choose Yash Computers?</h2>
+        <p class="section-subtitle">
+          Clear, student-friendly course choices focused on usable digital skills.
+        </p>
+      </div>
+
+      <div class="why-about-grid">
+        @for (item of whyChooseItems; track item.title; let i = $index) {
+          <article class="why-about-card card" appReveal [revealDelay]="i * 55">
+            <span class="icon-box" aria-hidden="true">
+              <svg [lucideIcon]="item.icon" [size]="20"></svg>
+            </span>
+            <div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Google Rating & Student Testimonials -->
+  <section class="about-section about-section--soft">
+    <div class="about-container">
+      <div class="about-head about-head--center" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="star" [size]="14"></svg>
+          <span>Google Business Profile</span>
+        </span>
+        <h2 class="section-title">What Students Say About Us</h2>
+      </div>
+
+      <div class="rating-card card" appReveal>
+        <div class="rating-card__score">
+          <div class="rating-card__number">
+            <strong>{{ googleRating.rating }}</strong>
+            <span>/ {{ googleRating.maxRating }}</span>
+          </div>
+          <div class="rating-stars" aria-label="4.7 out of 5 stars on Google">
+            @for (star of stars; track star; let idx = $index) {
+              <svg
+                lucideIcon="star"
+                [size]="22"
+                class="rating-star"
+                [style.animation-delay]="idx * 75 + 'ms'"
+              ></svg>
+            }
+          </div>
+          <p class="rating-card__count">
+            Based on {{ googleRating.reviewCount }} Google reviews · Dattawadi, Pune
+          </p>
+        </div>
+
+        <div class="rating-card__action">
+          <p class="rating-card__note">
+            Read verified feedback shared directly by learners and visitors on our official Google
+            Business Profile.
+          </p>
+          <a
+            class="btn btn--primary"
+            [href]="googleRating.profileUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Read All Google Reviews</span>
+            <svg lucideIcon="external-link" [size]="17"></svg>
+          </a>
+        </div>
+      </div>
+
+      @if (googleRating.reviews.length > 0) {
+        <div class="testimonials-grid">
+          @for (review of googleRating.reviews; track review.author; let i = $index) {
+            <article class="testimonial-card card" appReveal [revealDelay]="i * 65">
+              <p class="testimonial-card__text">"{{ review.text }}"</p>
+              <p class="testimonial-card__author">— {{ review.author }}</p>
+            </article>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <!-- 6. Frequently Asked Questions (Two-Column Desktop FAQ) -->
+  <section class="about-section">
+    <div class="about-container faq-layout">
+      <div class="faq-intro" appReveal>
+        <span class="eyebrow">
+          <svg lucideIcon="info" [size]="14"></svg>
+          <span>Common Questions</span>
+        </span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="faq-intro__desc">
+          Quick answers about our 16 computer courses, individual enquiries, DCA / ADCA / MDCA
+          combinations, typing inclusion, fees, and Dattawadi center details.
+        </p>
+        <div class="faq-intro__badge card" aria-hidden="true">
+          <span class="icon-box">
+            <svg lucideIcon="book-open" [size]="20"></svg>
+          </span>
+          <div>
+            <strong>Need batch or fee details?</strong>
+            <span>Check the answers or reach out via our Contact page.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-list" appReveal [revealDelay]="60">
+        @for (faq of faqs; track faq.question; let i = $index) {
+          @let isOpen = openFaqIndex() === i;
+          <article class="faq-item card" [class.is-open]="isOpen">
+            <h3 class="faq-item__heading">
+              <button
+                type="button"
+                class="faq-trigger"
+                [attr.aria-expanded]="isOpen"
+                [attr.aria-controls]="'faq-panel-' + i"
+                (click)="toggleFaq(i)"
+              >
+                <span>{{ faq.question }}</span>
+                <span class="faq-trigger__icon" aria-hidden="true">
+                  @if (isOpen) {
+                    <svg lucideIcon="minus" [size]="18"></svg>
+                  } @else {
+                    <svg lucideIcon="plus" [size]="18"></svg>
+                  }
+                </span>
+              </button>
+            </h3>
+            <div
+              [id]="'faq-panel-' + i"
+              class="faq-panel"
+              [class.is-open]="isOpen"
+              [attr.hidden]="isOpen ? null : true"
+            >
+              <p>{{ faq.answer }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+</div>
